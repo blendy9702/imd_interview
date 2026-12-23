@@ -58,7 +58,7 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               fontSize="22"
               fontFamily="var(--font-pretendard), sans-serif"
             >
-              inu
+              IMD
             </text>
             <text
               x="90"

@@ -140,7 +140,7 @@ export function InterviewStudio() {
     filled(answers.principle);
 
   function finish() {
-    const code = `INU-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const code = `IMD-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     setTicket(code);
     go(4);
   }
@@ -265,7 +265,7 @@ function Intro({ onStart }: { onStart: () => void }) {
         <div className="flex items-center gap-3">
           <Logo className="h-11 w-auto sm:h-14" preload />
           <div className="leading-none">
-            <p className="font-display text-2xl font-semibold tracking-tight">inu_studio</p>
+            <p className="font-display text-2xl font-semibold tracking-tight">IMD STUDIO</p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.28em] text-olive">
               Street Interview
             </p>
@@ -300,7 +300,7 @@ function Intro({ onStart }: { onStart: () => void }) {
             transition={{ duration: 0.7, delay: 0.28, ease }}
             className="mt-6 max-w-xl text-[15px] leading-7 text-ink/80 sm:text-lg sm:leading-8"
           >
-            inu_studio는 길 위에서 마주친 스타일을 모아 패션 잡지를 만들고 있습니다.
+            IMD STUDIO는 길 위에서 마주친 스타일을 모아 패션 잡지를 만들고 있습니다.
             오늘의 옷차림과 그 안의 이유를 들려주세요. 짧은 인터뷰가 다음 호의 한 페이지가 됩니다.
           </motion.p>
 
@@ -371,7 +371,7 @@ function Intro({ onStart }: { onStart: () => void }) {
             <h2 className="mt-2 font-serif text-2xl font-semibold leading-snug">
               참여해 주시면
               <br />
-              inu_studio 키링을 드립니다.
+              IMD STUDIO 키링을 드립니다.
             </h2>
             <p className="mt-3 text-sm leading-6 text-paper/70">
               인터뷰를 마친 뒤 완료 화면을 보여 주시면, 현장에서 오리지널 키링을 받으실 수 있습니다.
@@ -390,7 +390,7 @@ function Intro({ onStart }: { onStart: () => void }) {
         <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-display text-2xl font-medium">
           {Array.from({ length: 2 }).map((_, copy) => (
             <div key={copy} className="flex gap-8 pr-8">
-              {["Street look", "Everyday taste", "Self expression", "inu_studio", "On the street"].map(
+              {["Street look", "Everyday taste", "Self expression", "IMD STUDIO", "On the street"].map(
                 (item) => (
                   <span key={`${copy}-${item}`} className="flex items-center gap-8">
                     <span>{item}</span>
@@ -500,7 +500,7 @@ function InterviewShell({
       <header className="flex items-center justify-between gap-4 py-4 sm:py-6">
         <button type="button" onClick={onBack} className="flex items-center gap-3 text-left">
           <Logo className="h-10 w-auto" />
-          <span className="font-display text-xl font-semibold">inu_studio</span>
+          <span className="font-display text-xl font-semibold">IMD STUDIO</span>
         </button>
         <p className="font-mono text-[11px] tracking-[0.22em] text-olive">
           {chapter.index} / 03
@@ -543,7 +543,7 @@ function InterviewShell({
           <p className="mt-10 border-t border-ink/15 pt-4 text-sm leading-6 text-ink/65">
             인터뷰를 마치면
             <br />
-            inu_studio 키링을 드립니다.
+            IMD STUDIO 키링을 드립니다.
           </p>
         </aside>
 
@@ -869,7 +869,7 @@ function Done({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Logo className="h-11 w-auto" />
-          <p className="font-display text-2xl font-semibold">inu_studio</p>
+          <p className="font-display text-2xl font-semibold">IMD STUDIO</p>
         </div>
         <p className="font-mono text-[11px] tracking-[0.22em] text-olive">END</p>
       </div>
@@ -887,7 +887,7 @@ function Done({
           잡지에 닿았습니다.
         </h1>
         <p className="mt-4 text-base leading-7 text-ink/75">
-          인터뷰에 참여해 주셔서 감사합니다. 아래 완료 화면을 보여 주시면 inu_studio 키링을 받으실 수 있습니다.
+          인터뷰에 참여해 주셔서 감사합니다. 아래 완료 화면을 보여 주시면 IMD STUDIO 키링을 받으실 수 있습니다.
         </p>
       </motion.div>
 
@@ -902,7 +902,7 @@ function Done({
         </div>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#f0a08e]">Keyring pass</p>
-          <p className="mt-2 font-display text-4xl font-semibold">{ticket || "INU-STREET"}</p>
+          <p className="mt-2 font-display text-4xl font-semibold">{ticket || "IMD-STREET"}</p>
           <dl className="mt-5 space-y-3">
             {rows.map(([term, detail]) => (
               <div key={term} className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-paper/15 pt-3 text-sm">
