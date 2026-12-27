@@ -26,8 +26,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-pretendard);
-  --font-serif: var(--font-korean-serif);
-  --font-display: var(--font-korean-serif);
+  --font-serif: var(--font-kirang);
+  --font-display: var(--font-kirang);
   --font-mono: var(--font-pretendard);
 }
 
@@ -61,6 +61,12 @@ select {
 ::selection {
   background: var(--signal);
   color: var(--paper);
+}
+
+.font-serif,
+.font-display {
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 .grain {

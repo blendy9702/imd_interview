@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif_KR } from "next/font/google";
+import { Kirang_Haerang } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -11,11 +11,11 @@ const pretendard = localFont({
   variable: "--font-pretendard",
 });
 
-const notoSerifKr = Noto_Serif_KR({
+const kirangHaerang = Kirang_Haerang({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: "400",
   display: "swap",
-  variable: "--font-korean-serif",
+  variable: "--font-kirang",
 });
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${pretendard.variable} ${notoSerifKr.variable} h-full antialiased`}
+      className={`${pretendard.variable} ${kirangHaerang.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-paper font-sans text-ink">
         <div className="grain" aria-hidden />
