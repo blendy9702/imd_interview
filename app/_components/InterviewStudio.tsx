@@ -55,9 +55,17 @@ const occasionOptions = [
 
 const influenceOptions = [
   { id: "yes", label: "분명히 영향을 준다", hint: "성격이 옷의 결을 정한다" },
-  { id: "somewhat", label: "어느 정도는 영향을 준다", hint: "상황에 따라 조금씩 드러난다" },
+  {
+    id: "somewhat",
+    label: "어느 정도는 영향을 준다",
+    hint: "상황에 따라 조금씩 드러난다",
+  },
   { id: "no", label: "크게 영향을 주지 않는다", hint: "옷은 옷, 나는 나" },
-  { id: "unknown", label: "생각해 본 적 없다", hint: "지금 처음 물어보는 질문" },
+  {
+    id: "unknown",
+    label: "생각해 본 적 없다",
+    hint: "지금 처음 물어보는 질문",
+  },
 ];
 
 const mbtiTypes = [
@@ -133,7 +141,8 @@ export function InterviewStudio() {
     answers.status !== "" &&
     answers.lifestyle !== "" &&
     (answers.status !== "other" || filled(answers.statusOther));
-  const canLeaveOccasion = answers.occasion !== "" && filled(answers.occasionNote);
+  const canLeaveOccasion =
+    answers.occasion !== "" && filled(answers.occasionNote);
   const canLeaveIdentity =
     answers.influence !== "" &&
     answers.mbti !== "" &&
@@ -156,7 +165,7 @@ export function InterviewStudio() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-dvh bg-paper text-ink">
+      <div className="relative min-h-dvh text-ink">
         <AnimatePresence mode="wait" custom={direction} initial={false}>
           {step === 0 && (
             <motion.div
@@ -187,7 +196,13 @@ export function InterviewStudio() {
                   if (step === 3) finish();
                   else go((step + 1) as Step);
                 }}
-                canNext={step === 1 ? canLeaveStatus : step === 2 ? canLeaveOccasion : canLeaveIdentity}
+                canNext={
+                  step === 1
+                    ? canLeaveStatus
+                    : step === 2
+                      ? canLeaveOccasion
+                      : canLeaveIdentity
+                }
                 nextLabel={step === 3 ? "인터뷰 마치기" : "다음"}
               >
                 <AnimatePresence mode="wait" custom={direction}>
@@ -200,9 +215,15 @@ export function InterviewStudio() {
                     exit="exit"
                     className="w-full"
                   >
-                    {step === 1 && <StatusQuestion answers={answers} update={update} />}
-                    {step === 2 && <OccasionQuestion answers={answers} update={update} />}
-                    {step === 3 && <IdentityQuestion answers={answers} update={update} />}
+                    {step === 1 && (
+                      <StatusQuestion answers={answers} update={update} />
+                    )}
+                    {step === 2 && (
+                      <OccasionQuestion answers={answers} update={update} />
+                    )}
+                    {step === 3 && (
+                      <IdentityQuestion answers={answers} update={update} />
+                    )}
                   </motion.section>
                 </AnimatePresence>
               </InterviewShell>
@@ -234,7 +255,10 @@ function useIosViewportFix() {
 
     const sync = () => {
       if (!viewport) return;
-      const keyboard = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      const keyboard = Math.max(
+        0,
+        window.innerHeight - viewport.height - viewport.offsetTop,
+      );
       root.style.setProperty("--keyboard-inset", `${keyboard}px`);
     };
 
@@ -268,15 +292,15 @@ function Intro({ onStart }: { onStart: () => void }) {
         <div className="flex items-center gap-3">
           <Logo className="h-11 w-auto sm:h-14" preload />
           <div className="leading-none">
-            <p className="font-display text-[1.85rem] leading-none sm:text-3xl">IMD STUDIO</p>
+            <p className="font-display text-[1.85rem] leading-none sm:text-3xl">
+              IMD STUDIO
+            </p>
             <p className="mt-1 font-sans text-sm text-olive sm:text-base">
               Street Interview
             </p>
           </div>
         </div>
-        <p className="font-display text-lg text-olive sm:text-xl">
-          Issue 01
-        </p>
+        <p className="font-display text-lg text-olive sm:text-xl">Issue 01</p>
       </header>
 
       <section className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-36 pt-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:pb-16 lg:pt-14">
@@ -304,8 +328,9 @@ function Intro({ onStart }: { onStart: () => void }) {
             transition={{ duration: 0.7, delay: 0.28, ease }}
             className="mt-6 max-w-xl text-[15px] leading-7 text-ink/80 sm:text-lg sm:leading-8"
           >
-            IMD STUDIO는 길 위에서 마주친 스타일을 모아 패션 잡지를 만들고 있습니다.
-            오늘의 옷차림과 그 안의 이유를 들려주세요. 짧은 인터뷰가 다음 호의 한 페이지가 됩니다.
+            IMD Studio는 스타일뿐만 아니라 자기표현 방식도 함께 기록합니다.
+            스타일에는 무의식적인 선택과 개인의 이야기가 합쳐져 외면과 내면의
+            스타일을 담습니다.
           </motion.p>
 
           <motion.ol
@@ -313,24 +338,44 @@ function Intro({ onStart }: { onStart: () => void }) {
             animate="show"
             variants={{
               hidden: {},
-              show: { transition: { staggerChildren: 0.08, delayChildren: 0.38 } },
+              show: {
+                transition: { staggerChildren: 0.08, delayChildren: 0.38 },
+              },
             }}
             className="mt-8 grid gap-3 sm:grid-cols-3"
           >
             {[
-              ["01", "목적", "유행의 정답이 아니라, 실제로 입고 다니는 취향을 기록합니다."],
-              ["02", "취지", "옷이 하루와 성격을 어떻게 말하는지 잡지 문장으로 남깁니다."],
-              ["03", "참여", "세 가지 질문이면 충분합니다. 약 3분이면 끝납니다."],
+              [
+                "01",
+                "목적",
+                "유행의 정답이 아니라, 실제로 입고 다니는 취향을 기록합니다.",
+              ],
+              [
+                "02",
+                "취지",
+                "옷이 하루와 성격을 어떻게 말하는지 잡지 문장으로 남깁니다.",
+              ],
+              [
+                "03",
+                "참여",
+                "세 가지 질문이면 충분합니다. 약 3분이면 끝납니다.",
+              ],
             ].map(([num, title, copy]) => (
               <motion.li
                 key={num}
                 variants={{
                   hidden: { opacity: 0, y: 18 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
+                  show: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.5, ease },
+                  },
                 }}
                 className="border-t border-ink/20 pt-3"
               >
-                <p className="font-mono text-[11px] tracking-[0.2em] text-olive">{num}</p>
+                <p className="font-mono text-[11px] tracking-[0.2em] text-olive">
+                  {num}
+                </p>
                 <p className="mt-2 font-sans text-2xl font-semibold">{title}</p>
                 <p className="mt-1 text-sm leading-6 text-ink/70">{copy}</p>
               </motion.li>
@@ -351,7 +396,7 @@ function Intro({ onStart }: { onStart: () => void }) {
           initial={{ opacity: 0, y: 28, rotate: 1.5 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="relative overflow-hidden border border-ink bg-paper text-ink"
+          className="relative overflow-hidden border border-ink bg-paper/75 text-ink"
         >
           <FlowerSketch className="pointer-events-none absolute top-4 right-4 h-14 w-14 text-ink/70" />
           <div className="flex items-center justify-between px-5 pt-5 font-mono text-[10px] uppercase tracking-[0.28em] text-olive">
@@ -374,7 +419,8 @@ function Intro({ onStart }: { onStart: () => void }) {
               IMD STUDIO 키링을 드립니다.
             </h2>
             <p className="mt-3 text-sm leading-6 text-ink/70">
-              인터뷰를 마친 뒤 완료 화면을 보여 주시면, 현장에서 오리지널 키링을 받으실 수 있습니다.
+              인터뷰를 마친 뒤 완료 화면을 보여 주시면, 현장에서 오리지널 키링을
+              받으실 수 있습니다.
             </p>
             <div className="mt-4 flex items-center gap-3">
               <span className="inline-flex h-9 items-center border border-ink/30 px-3 font-mono text-[11px] tracking-[0.18em]">
@@ -390,14 +436,21 @@ function Intro({ onStart }: { onStart: () => void }) {
         <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-display text-[1.85rem]">
           {Array.from({ length: 2 }).map((_, copy) => (
             <div key={copy} className="flex gap-8 pr-8">
-              {["Street look", "Everyday taste", "Self expression", "IMD STUDIO", "On the street"].map(
-                (item) => (
-                  <span key={`${copy}-${item}`} className="flex items-center gap-8">
-                    <span>{item}</span>
-                    <span className="text-signal">✦</span>
-                  </span>
-                ),
-              )}
+              {[
+                "Street look",
+                "Everyday taste",
+                "Self expression",
+                "IMD STUDIO",
+                "On the street",
+              ].map((item) => (
+                <span
+                  key={`${copy}-${item}`}
+                  className="flex items-center gap-8"
+                >
+                  <span>{item}</span>
+                  <span className="text-signal">✦</span>
+                </span>
+              ))}
             </div>
           ))}
         </div>
@@ -405,17 +458,26 @@ function Intro({ onStart }: { onStart: () => void }) {
 
       <section className="mx-auto grid w-full max-w-6xl gap-8 px-5 pt-10 pb-40 sm:px-8 lg:grid-cols-2 lg:py-16">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-olive">The interview</p>
-          <h2 className="mt-3 font-sans text-4xl font-semibold">이렇게 물어봅니다</h2>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-olive">
+            The interview
+          </p>
+          <h2 className="mt-3 font-sans text-4xl font-semibold">
+            이렇게 물어봅니다
+          </h2>
           <p className="mt-3 max-w-md text-sm leading-7 text-ink/70">
-            가벼운 생활 질문에서 시작해, 패션 취향을 거쳐, 나를 드러내는 방식까지 이어집니다.
+            가벼운 생활 질문에서 시작해, 패션 취향을 거쳐, 나를 드러내는
+            방식까지 이어집니다.
           </p>
         </div>
         <ol className="space-y-0">
           {[
             ["01", "기본 정보", "지금의 생활 리듬을 가볍게 여쭙니다."],
             ["02", "패션 취향", "가장 신경 써서 꾸미는 순간을 고릅니다."],
-            ["03", "성향과 자기표현", "성격과 옷이 만나는 지점을 이야기합니다."],
+            [
+              "03",
+              "성향과 자기표현",
+              "성격과 옷이 만나는 지점을 이야기합니다.",
+            ],
           ].map(([num, title, copy], index) => (
             <motion.li
               key={num}
@@ -435,14 +497,20 @@ function Intro({ onStart }: { onStart: () => void }) {
         </ol>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/15 bg-paper/95 px-5 pt-3 backdrop-blur-md safe-bottom lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/15 bg-[#f4f4f0]/90 px-5 pt-3 backdrop-blur-md safe-bottom lg:hidden">
         <StartButton onStart={onStart} />
       </div>
     </main>
   );
 }
 
-function Reveal({ children, delay }: { children: React.ReactNode; delay: number }) {
+function Reveal({
+  children,
+  delay,
+}: {
+  children: React.ReactNode;
+  delay: number;
+}) {
   return (
     <span className="block overflow-hidden pb-1">
       <motion.span
@@ -498,7 +566,11 @@ function InterviewShell({
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-5 sm:px-8">
       <header className="flex items-center justify-between gap-4 py-4 sm:py-6">
-        <button type="button" onClick={onBack} className="flex items-center gap-3 text-left">
+        <button
+          type="button"
+          onClick={onBack}
+          className="flex items-center gap-3 text-left"
+        >
           <Logo className="h-10 w-auto" />
           <span className="font-display text-2xl">IMD STUDIO</span>
         </button>
@@ -518,7 +590,9 @@ function InterviewShell({
 
       <div className="grid flex-1 gap-8 py-8 lg:grid-cols-[220px_1fr] lg:gap-16 lg:py-12">
         <aside className="hidden lg:block">
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-olive">Contents</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-olive">
+            Contents
+          </p>
           <ol className="mt-5 space-y-4">
             {chapters.map((item, index) => {
               const active = index + 1 === step;
@@ -530,10 +604,14 @@ function InterviewShell({
                       className="absolute -left-4 top-1 h-5 w-[3px] bg-signal"
                     />
                   )}
-                  <p className={`font-mono text-[10px] tracking-[0.24em] ${active ? "text-signal" : "text-mute"}`}>
+                  <p
+                    className={`font-mono text-[10px] tracking-[0.24em] ${active ? "text-signal" : "text-mute"}`}
+                  >
                     {item.index} {item.en}
                   </p>
-                  <p className={`mt-1 font-sans text-xl font-semibold ${active ? "text-ink" : "text-ink/45"}`}>
+                  <p
+                    className={`mt-1 font-sans text-xl font-semibold ${active ? "text-ink" : "text-ink/45"}`}
+                  >
                     {item.title}
                   </p>
                 </li>
@@ -550,7 +628,7 @@ function InterviewShell({
         <div className="interview-scroll-pad min-w-0">{children}</div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/15 bg-paper/95 px-5 pt-3 backdrop-blur-md safe-bottom lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:pb-10">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/15 bg-[#f4f4f0]/90 px-5 pt-3 backdrop-blur-md safe-bottom lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:pb-10">
         <div className="mx-auto flex max-w-6xl items-center gap-3 lg:pl-[268px]">
           <button
             type="button"
@@ -585,7 +663,9 @@ function QuestionHeading({
 }) {
   return (
     <div className="mb-7">
-      <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">{kicker}</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">
+        {kicker}
+      </p>
       <h1 className="mt-3 max-w-3xl font-sans text-[2.05rem] font-semibold leading-[1.32] sm:text-[2.6rem]">
         {title}
       </h1>
@@ -623,8 +703,10 @@ function ChoiceList({
             transition={{ delay: 0.08 + index * 0.05, duration: 0.4, ease }}
             whileHover={{ x: 4 }}
             whileTap={{ scale: 0.985 }}
-            className={`relative flex min-h-[4.25rem] w-full items-center gap-4 border px-4 py-3 text-left transition-colors ${
-              selected ? "border-ink text-paper" : "border-ink/15 bg-transparent text-ink"
+            className={`relative grid min-h-[4.25rem] w-full grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] items-center gap-x-3 border px-4 py-3 text-left transition-colors sm:grid-cols-[3rem_minmax(0,1fr)_1.5rem] sm:gap-x-4 ${
+              selected
+                ? "border-ink text-paper"
+                : "border-ink/15 bg-transparent text-ink"
             }`}
           >
             {selected && (
@@ -635,13 +717,17 @@ function ChoiceList({
               />
             )}
             <span
-              className={`relative z-10 font-display text-3xl ${selected ? "text-paper" : "text-ink"}`}
+              className={`relative z-10 font-display text-3xl leading-none ${selected ? "text-paper" : "text-ink"}`}
             >
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="relative z-10 min-w-0 flex-1">
-              <span className="block font-sans text-lg font-semibold">{option.label}</span>
-              <span className={`mt-0.5 block text-sm ${selected ? "text-paper/70" : "text-ink/55"}`}>
+            <span className="relative z-10 min-w-0">
+              <span className="block font-sans text-lg font-semibold leading-7">
+                {option.label}
+              </span>
+              <span
+                className={`mt-0.5 block text-sm leading-5 ${selected ? "text-paper/70" : "text-ink/55"}`}
+              >
                 {option.hint}
               </span>
             </span>
@@ -696,7 +782,9 @@ function StatusQuestion({ answers, update }: QuestionProps) {
             className="overflow-hidden"
           >
             <label className="mt-4 block">
-              <span className="mb-2 block text-sm text-ink/70">기타 내용을 적어 주세요</span>
+              <span className="mb-2 block text-sm text-ink/70">
+                기타 내용을 적어 주세요
+              </span>
               <input
                 value={answers.statusOther}
                 onChange={(event) => update("statusOther", event.target.value)}
@@ -711,7 +799,9 @@ function StatusQuestion({ answers, update }: QuestionProps) {
       </AnimatePresence>
 
       <div className="mt-10">
-        <p className="font-sans text-lg font-semibold">요즘 가장 자주 머무는 곳은 어디인가요?</p>
+        <p className="font-sans text-lg font-semibold">
+          요즘 가장 자주 머무는 곳은 어디인가요?
+        </p>
         <p className="mt-1 text-sm text-ink/60">하나를 골라 주세요.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {lifestyleOptions.map((option) => {
@@ -753,8 +843,12 @@ function OccasionQuestion({ answers, update }: QuestionProps) {
       />
 
       <label className="mt-8 block">
-        <span className="block font-sans text-lg font-semibold">그날의 룩을 한 문장으로 말하면?</span>
-        <span className="mt-1 block text-sm text-ink/60">한 문장으로 적어 주세요.</span>
+        <span className="block font-sans text-lg font-semibold">
+          그날의 룩을 한 문장으로 말하면?
+        </span>
+        <span className="mt-1 block text-sm text-ink/60">
+          한 문장으로 적어 주세요.
+        </span>
         <textarea
           value={answers.occasionNote}
           onChange={(event) => update("occasionNote", event.target.value)}
@@ -785,7 +879,9 @@ function IdentityQuestion({ answers, update }: QuestionProps) {
 
       <div className="mt-8">
         <p className="font-sans text-lg font-semibold">나의 MBTI는?</p>
-        <p className="mt-1 text-sm text-ink/60">하나를 골라 주세요. 모른다면 모름을 선택해 주세요.</p>
+        <p className="mt-1 text-sm text-ink/60">
+          하나를 골라 주세요. 모른다면 모름을 선택해 주세요.
+        </p>
         <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-8">
           {mbtiTypes.map((type) => {
             const selected = answers.mbti === type;
@@ -811,7 +907,9 @@ function IdentityQuestion({ answers, update }: QuestionProps) {
         <span className="block font-sans text-lg font-semibold">
           옷으로 드러내고 싶은 나의 모습은 무엇인가요?
         </span>
-        <span className="mt-1 block text-sm text-ink/60">잡지 인터뷰에 쓰일 문장으로 남겨 주세요.</span>
+        <span className="mt-1 block text-sm text-ink/60">
+          잡지 인터뷰에 쓰일 문장으로 남겨 주세요.
+        </span>
         <textarea
           value={answers.identity}
           onChange={(event) => update("identity", event.target.value)}
@@ -823,8 +921,12 @@ function IdentityQuestion({ answers, update }: QuestionProps) {
       </label>
 
       <label className="mt-6 block">
-        <span className="block font-sans text-lg font-semibold">절대 포기하지 않는 나만의 스타일 원칙은?</span>
-        <span className="mt-1 block text-sm text-ink/60">한 문장으로 적어 주세요.</span>
+        <span className="block font-sans text-lg font-semibold">
+          절대 포기하지 않는 나만의 스타일 원칙은?
+        </span>
+        <span className="mt-1 block text-sm text-ink/60">
+          한 문장으로 적어 주세요.
+        </span>
         <textarea
           value={answers.principle}
           onChange={(event) => update("principle", event.target.value)}
@@ -848,7 +950,9 @@ function Done({
   onRestart: () => void;
 }) {
   const status =
-    answers.status === "other" ? answers.statusOther : labelOf(statusOptions, answers.status);
+    answers.status === "other"
+      ? answers.statusOther
+      : labelOf(statusOptions, answers.status);
 
   const rows = useMemo(
     () => [
@@ -871,7 +975,9 @@ function Done({
           <Logo className="h-11 w-auto" />
           <p className="font-display text-3xl">IMD STUDIO</p>
         </div>
-        <p className="font-mono text-[11px] tracking-[0.22em] text-olive">END</p>
+        <p className="font-mono text-[11px] tracking-[0.22em] text-olive">
+          END
+        </p>
       </div>
 
       <motion.div
@@ -880,14 +986,17 @@ function Done({
         transition={{ duration: 0.6, ease }}
         className="mt-10"
       >
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">Thank you</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">
+          Thank you
+        </p>
         <h1 className="mt-3 font-sans text-[2.6rem] font-semibold leading-[1.25] sm:text-5xl">
           당신의 이야기가
           <br />
           잡지에 닿았습니다.
         </h1>
         <p className="mt-4 text-base leading-7 text-ink/75">
-          인터뷰에 참여해 주셔서 감사합니다. 아래 완료 화면을 보여 주시면 IMD STUDIO 키링을 받으실 수 있습니다.
+          인터뷰에 참여해 주셔서 감사합니다. 아래 완료 화면을 보여 주시면 IMD
+          STUDIO 키링을 받으실 수 있습니다.
         </p>
       </motion.div>
 
@@ -895,17 +1004,22 @@ function Done({
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.15, duration: 0.55, ease }}
-        className="mt-8 grid gap-6 border border-ink bg-paper p-5 text-ink sm:grid-cols-[160px_1fr] sm:p-8"
+        className="mt-8 grid gap-6 border border-ink bg-paper/75 p-5 text-ink sm:grid-cols-[160px_1fr] sm:p-8"
       >
         <div className="flex items-center justify-center text-ink">
           <Keyring compact />
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">Keyring pass</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">
+            Keyring pass
+          </p>
           <p className="mt-2 font-display text-5xl">{ticket || "IMD-STREET"}</p>
           <dl className="mt-5 space-y-3">
             {rows.map(([term, detail]) => (
-              <div key={term} className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-ink/15 pt-3 text-sm">
+              <div
+                key={term}
+                className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-ink/15 pt-3 text-sm"
+              >
                 <dt className="text-olive">{term}</dt>
                 <dd className="text-ink">{detail}</dd>
               </div>

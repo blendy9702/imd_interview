@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f7f7f4;
+  --paper: #f4f4f0;
   --paper-deep: #ecece8;
   --ink: #141414;
   --olive: #5f5f5f;
@@ -25,10 +25,10 @@
   --color-mute: var(--mute);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-pretendard);
-  --font-serif: var(--font-pretendard);
+  --font-sans: var(--font-latin), var(--font-pretendard);
+  --font-serif: var(--font-latin), var(--font-pretendard);
   --font-display: var(--font-kirang);
-  --font-mono: var(--font-pretendard);
+  --font-mono: var(--font-latin), var(--font-pretendard);
 }
 
 html {
@@ -38,11 +38,24 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background-color: #f1f1ed;
+  background-image:
+    linear-gradient(rgba(255, 255, 252, 0.28), rgba(255, 255, 252, 0.28)),
+    url("/concrete.jpg?v=2");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--ink);
-  font-family: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--font-latin), var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 button,

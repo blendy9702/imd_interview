@@ -56,7 +56,7 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               textAnchor="middle"
               fill="#f7f7f4"
               fontSize="22"
-              fontFamily="var(--font-pretendard), sans-serif"
+              fontFamily="var(--font-latin), var(--font-pretendard), sans-serif"
             >
               IMD
             </text>
@@ -67,7 +67,7 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               fill="#f7f7f4"
               fontSize="9"
               letterSpacing="3"
-              fontFamily="var(--font-pretendard), sans-serif"
+              fontFamily="var(--font-latin), var(--font-pretendard), sans-serif"
             >
               STUDIO
             </text>
@@ -78,7 +78,7 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               fill="#f7f7f4"
               fontSize="8"
               letterSpacing="1.5"
-              fontFamily="var(--font-pretendard), sans-serif"
+              fontFamily="var(--font-latin), var(--font-pretendard), sans-serif"
             >
               KEYRING
             </text>

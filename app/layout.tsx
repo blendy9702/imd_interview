@@ -11,6 +11,33 @@ const pretendard = localFont({
   variable: "--font-pretendard",
 });
 
+const latin = localFont({
+  src: [
+    {
+      path: "./fonts/texgyreheros-regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/texgyreheros-regular.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/texgyreheros-bold.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/texgyreheros-bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-latin",
+});
+
 const kirangHaerang = Kirang_Haerang({
   subsets: ["latin"],
   weight: "400",
@@ -28,16 +55,16 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#f7f7f4",
+  themeColor: "#f1f1ed",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${pretendard.variable} ${kirangHaerang.variable} h-full antialiased`}
+      className={`${latin.variable} ${pretendard.variable} ${kirangHaerang.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-paper font-sans text-ink">
+      <body className="min-h-full font-sans text-ink">
         <Analytics />
         {children}
       </body>
