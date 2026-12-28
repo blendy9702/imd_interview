@@ -2,6 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
+import { FlowerSketch, Scribble, Spark, StarBurst } from "./Doodles";
 import { Keyring } from "./Keyring";
 import { Logo } from "./Logo";
 
@@ -260,13 +261,15 @@ function useIosViewportFix() {
 
 function Intro({ onStart }: { onStart: () => void }) {
   return (
-    <main className="min-h-dvh">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
+    <main className="relative min-h-dvh overflow-hidden">
+      <StarBurst className="pointer-events-none absolute top-24 right-6 h-10 w-10 text-ink/70 sm:right-16 sm:h-14 sm:w-14" />
+      <Spark className="pointer-events-none absolute top-40 left-4 h-7 w-7 text-ink/50 sm:left-10" />
+      <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
         <div className="flex items-center gap-3">
           <Logo className="h-11 w-auto sm:h-14" preload />
           <div className="leading-none">
             <p className="font-display text-[1.85rem] leading-none sm:text-3xl">IMD STUDIO</p>
-            <p className="mt-1 font-display text-sm text-olive sm:text-base">
+            <p className="mt-1 font-sans text-sm text-olive sm:text-base">
               Street Interview
             </p>
           </div>
@@ -276,7 +279,7 @@ function Intro({ onStart }: { onStart: () => void }) {
         </p>
       </header>
 
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-36 pt-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:pb-16 lg:pt-14">
+      <section className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pb-36 pt-8 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:pb-16 lg:pt-14">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -287,11 +290,12 @@ function Intro({ onStart }: { onStart: () => void }) {
             A fashion magazine in progress
           </motion.p>
 
-          <h1 className="font-serif text-[2.55rem] leading-[1.22] sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="font-sans text-[2.55rem] font-semibold leading-[1.22] sm:text-6xl lg:text-[4.6rem]">
             <Reveal delay={0.08}>거리에 선 옷차림을</Reveal>
             <Reveal delay={0.18}>
               한 권의 <span className="text-signal">잡지</span>로.
             </Reveal>
+            <Scribble className="mt-3 h-6 w-28 text-ink/70" />
           </h1>
 
           <motion.p
@@ -327,7 +331,7 @@ function Intro({ onStart }: { onStart: () => void }) {
                 className="border-t border-ink/20 pt-3"
               >
                 <p className="font-mono text-[11px] tracking-[0.2em] text-olive">{num}</p>
-                <p className="mt-2 font-serif text-2xl">{title}</p>
+                <p className="mt-2 font-sans text-2xl font-semibold">{title}</p>
                 <p className="mt-1 text-sm leading-6 text-ink/70">{copy}</p>
               </motion.li>
             ))}
@@ -347,46 +351,42 @@ function Intro({ onStart }: { onStart: () => void }) {
           initial={{ opacity: 0, y: 28, rotate: 1.5 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="relative overflow-hidden bg-ink text-paper"
+          className="relative overflow-hidden border border-ink bg-paper text-ink"
         >
-          <div className="flex items-center justify-between px-5 pt-5 font-mono text-[10px] uppercase tracking-[0.28em] text-paper/60">
+          <FlowerSketch className="pointer-events-none absolute top-4 right-4 h-14 w-14 text-ink/70" />
+          <div className="flex items-center justify-between px-5 pt-5 font-mono text-[10px] uppercase tracking-[0.28em] text-olive">
             <span>Cover story</span>
             <span>Street issue</span>
           </div>
           <div className="relative flex h-56 items-center justify-center gap-4 px-4 sm:h-64">
-            <motion.div
-              className="absolute inset-x-10 top-10 h-32 rounded-full bg-signal/20 blur-3xl"
-              animate={{ opacity: [0.35, 0.65, 0.35] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <Logo tone="cream" className="relative h-40 w-auto sm:h-48" preload />
-            <div className="relative text-paper">
+            <Logo className="relative h-40 w-auto sm:h-48" preload />
+            <div className="relative text-ink">
               <Keyring compact />
             </div>
           </div>
-          <div className="border-t border-paper/15 px-5 py-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#f0a08e]">
+          <div className="border-t border-ink/20 px-5 py-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-signal">
               Gift with interview
             </p>
-            <h2 className="mt-2 font-serif text-[1.85rem] leading-snug sm:text-3xl">
+            <h2 className="mt-2 font-sans text-[1.85rem] font-semibold leading-snug sm:text-3xl">
               참여해 주시면
               <br />
               IMD STUDIO 키링을 드립니다.
             </h2>
-            <p className="mt-3 text-sm leading-6 text-paper/70">
+            <p className="mt-3 text-sm leading-6 text-ink/70">
               인터뷰를 마친 뒤 완료 화면을 보여 주시면, 현장에서 오리지널 키링을 받으실 수 있습니다.
             </p>
             <div className="mt-4 flex items-center gap-3">
-              <span className="inline-flex h-9 items-center border border-paper/30 px-3 font-mono text-[11px] tracking-[0.18em]">
+              <span className="inline-flex h-9 items-center border border-ink/30 px-3 font-mono text-[11px] tracking-[0.18em]">
                 KEYRING
               </span>
-              <span className="text-sm text-paper/70">인터뷰 참여자 전원</span>
+              <span className="text-sm text-ink/70">인터뷰 참여자 전원</span>
             </div>
           </div>
         </motion.aside>
       </section>
 
-      <div className="overflow-hidden border-y border-ink/15 bg-ink py-3 text-paper">
+      <div className="overflow-hidden border-y border-ink py-3 text-ink">
         <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-display text-[1.85rem]">
           {Array.from({ length: 2 }).map((_, copy) => (
             <div key={copy} className="flex gap-8 pr-8">
@@ -406,7 +406,7 @@ function Intro({ onStart }: { onStart: () => void }) {
       <section className="mx-auto grid w-full max-w-6xl gap-8 px-5 pt-10 pb-40 sm:px-8 lg:grid-cols-2 lg:py-16">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-olive">The interview</p>
-          <h2 className="mt-3 font-serif text-4xl">이렇게 물어봅니다</h2>
+          <h2 className="mt-3 font-sans text-4xl font-semibold">이렇게 물어봅니다</h2>
           <p className="mt-3 max-w-md text-sm leading-7 text-ink/70">
             가벼운 생활 질문에서 시작해, 패션 취향을 거쳐, 나를 드러내는 방식까지 이어집니다.
           </p>
@@ -427,7 +427,7 @@ function Intro({ onStart }: { onStart: () => void }) {
             >
               <span className="font-display text-4xl text-signal">{num}</span>
               <div>
-                <p className="font-serif text-2xl">{title}</p>
+                <p className="font-sans text-2xl font-semibold">{title}</p>
                 <p className="mt-1 text-sm text-ink/65">{copy}</p>
               </div>
             </motion.li>
@@ -468,7 +468,7 @@ function StartButton({ onStart }: { onStart: () => void }) {
     >
       <span className="font-sans text-lg font-semibold">인터뷰 시작하기</span>
       <motion.span
-        className="ml-8 font-display text-3xl text-[#ffb199]"
+        className="ml-8 font-display text-3xl text-paper"
         initial={false}
         whileHover={{ x: 6 }}
       >
@@ -533,7 +533,7 @@ function InterviewShell({
                   <p className={`font-mono text-[10px] tracking-[0.24em] ${active ? "text-signal" : "text-mute"}`}>
                     {item.index} {item.en}
                   </p>
-                  <p className={`mt-1 font-serif text-xl ${active ? "text-ink" : "text-ink/45"}`}>
+                  <p className={`mt-1 font-sans text-xl font-semibold ${active ? "text-ink" : "text-ink/45"}`}>
                     {item.title}
                   </p>
                 </li>
@@ -586,7 +586,7 @@ function QuestionHeading({
   return (
     <div className="mb-7">
       <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">{kicker}</p>
-      <h1 className="mt-3 max-w-3xl font-serif text-[2.05rem] leading-[1.32] sm:text-[2.6rem]">
+      <h1 className="mt-3 max-w-3xl font-sans text-[2.05rem] font-semibold leading-[1.32] sm:text-[2.6rem]">
         {title}
       </h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/65 sm:text-base sm:leading-7">
@@ -635,7 +635,7 @@ function ChoiceList({
               />
             )}
             <span
-              className={`relative z-10 font-display text-3xl ${selected ? "text-[#ffb199]" : "text-signal"}`}
+              className={`relative z-10 font-display text-3xl ${selected ? "text-paper" : "text-ink"}`}
             >
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -656,7 +656,7 @@ function ChoiceList({
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     exit={{ scale: 0 }}
-                    className="block h-2.5 w-2.5 rounded-full bg-signal"
+                    className="block h-2.5 w-2.5 rounded-full bg-paper"
                   />
                 )}
               </AnimatePresence>
@@ -797,7 +797,7 @@ function IdentityQuestion({ answers, update }: QuestionProps) {
                 whileTap={{ scale: 0.94 }}
                 onClick={() => update("mbti", type)}
                 className={`min-h-11 border font-mono text-[13px] tracking-[0.08em] ${
-                  selected ? "border-signal bg-signal text-paper" : "border-ink/20"
+                  selected ? "border-ink bg-ink text-paper" : "border-ink/20"
                 }`}
               >
                 {type}
@@ -881,7 +881,7 @@ function Done({
         className="mt-10"
       >
         <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">Thank you</p>
-        <h1 className="mt-3 font-serif text-[2.6rem] leading-[1.25] sm:text-5xl">
+        <h1 className="mt-3 font-sans text-[2.6rem] font-semibold leading-[1.25] sm:text-5xl">
           당신의 이야기가
           <br />
           잡지에 닿았습니다.
@@ -895,19 +895,19 @@ function Done({
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.15, duration: 0.55, ease }}
-        className="mt-8 grid gap-6 bg-ink p-5 text-paper sm:grid-cols-[160px_1fr] sm:p-8"
+        className="mt-8 grid gap-6 border border-ink bg-paper p-5 text-ink sm:grid-cols-[160px_1fr] sm:p-8"
       >
-        <div className="flex items-center justify-center text-paper">
+        <div className="flex items-center justify-center text-ink">
           <Keyring compact />
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#f0a08e]">Keyring pass</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-signal">Keyring pass</p>
           <p className="mt-2 font-display text-5xl">{ticket || "IMD-STREET"}</p>
           <dl className="mt-5 space-y-3">
             {rows.map(([term, detail]) => (
-              <div key={term} className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-paper/15 pt-3 text-sm">
-                <dt className="text-paper/55">{term}</dt>
-                <dd className="text-paper">{detail}</dd>
+              <div key={term} className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-ink/15 pt-3 text-sm">
+                <dt className="text-olive">{term}</dt>
+                <dd className="text-ink">{detail}</dd>
               </div>
             ))}
           </dl>

@@ -47,14 +47,14 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               width="96"
               height="118"
               rx="28"
-              fill="#e2462a"
+              fill="#141414"
             />
-            <circle cx="90" cy="128" r="7" fill="#141410" />
+            <circle cx="90" cy="128" r="7" fill="#f7f7f4" />
             <text
               x="90"
               y="168"
               textAnchor="middle"
-              fill="#efe8dc"
+              fill="#f7f7f4"
               fontSize="22"
               fontFamily="var(--font-pretendard), sans-serif"
             >
@@ -64,7 +64,7 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               x="90"
               y="188"
               textAnchor="middle"
-              fill="#efe8dc"
+              fill="#f7f7f4"
               fontSize="9"
               letterSpacing="3"
               fontFamily="var(--font-pretendard), sans-serif"
@@ -75,7 +75,7 @@ export function Keyring({ compact = false }: { compact?: boolean }) {
               x="90"
               y="210"
               textAnchor="middle"
-              fill="#efe8dc"
+              fill="#f7f7f4"
               fontSize="8"
               letterSpacing="1.5"
               fontFamily="var(--font-pretendard), sans-serif"
